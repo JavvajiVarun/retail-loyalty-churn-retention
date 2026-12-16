@@ -1,0 +1,499 @@
+{
+  "models": {
+    "segments": {
+      "k": 4,
+      "silhouette_by_k": {
+        "3": 0.195,
+        "4": 0.167,
+        "5": 0.156,
+        "6": 0.16,
+        "7": 0.155
+      },
+      "profiles": [
+        {
+          "segment": "Loyal high-value",
+          "households": 996,
+          "median_spend_26w": 1511.185,
+          "median_baskets_26w": 45.0,
+          "median_recency_weeks": 0.0,
+          "median_spend_trend": 1.007,
+          "churn_rate": 0.107,
+          "share_of_next13_revenue": 0.753
+        },
+        {
+          "segment": "Regular mid-value",
+          "households": 843,
+          "median_spend_26w": 409.53,
+          "median_baskets_26w": 17.0,
+          "median_recency_weeks": 0.0,
+          "median_spend_trend": 0.936,
+          "churn_rate": 0.191,
+          "share_of_next13_revenue": 0.185
+        },
+        {
+          "segment": "New / ramping up",
+          "households": 151,
+          "median_spend_26w": 259.47,
+          "median_baskets_26w": 10.0,
+          "median_recency_weeks": 0.0,
+          "median_spend_trend": 5.723,
+          "churn_rate": 0.285,
+          "share_of_next13_revenue": 0.032
+        },
+        {
+          "segment": "Light / lapsing",
+          "households": 326,
+          "median_spend_26w": 89.63,
+          "median_baskets_26w": 5.0,
+          "median_recency_weeks": 5.0,
+          "median_spend_trend": 0.515,
+          "churn_rate": 0.331,
+          "share_of_next13_revenue": 0.031
+        }
+      ]
+    },
+    "churn": {
+      "definition": "spend in next 13 weeks < 50% of spend in last 13 weeks",
+      "train_households": 2304,
+      "test_households": 2316,
+      "train_churn_rate": 0.1984,
+      "test_churn_rate": 0.1809,
+      "chosen_params": {
+        "num_leaves": 4,
+        "n_estimators": 200,
+        "learning_rate": 0.02
+      },
+      "cv_roc_auc_train": 0.7142,
+      "logistic_regression": {
+        "roc_auc": 0.6965,
+        "pr_auc": 0.3202
+      },
+      "lightgbm": {
+        "roc_auc": 0.7067,
+        "pr_auc": 0.3369,
+        "brier": 0.1366,
+        "brier_with_isotonic": 0.1381,
+        "brier_predict_base_rate": 0.1485,
+        "mean_predicted": 0.1956
+      },
+      "rule_baseline_recency_roc_auc": 0.6281,
+      "top_decile_churn_rate": 0.3896,
+      "top_decile_lift": 2.15,
+      "top_20pct_churn_rate": 0.3413,
+      "top_20pct_captures_share_of_churners": 0.3771,
+      "top_drivers": [
+        {
+          "feature": "has_demographics",
+          "mean_abs_shap": 0.3872,
+          "higher_value_means": "lower churn risk"
+        },
+        {
+          "feature": "spend_trend_l13_vs_p13",
+          "mean_abs_shap": 0.1743,
+          "higher_value_means": "higher churn risk"
+        },
+        {
+          "feature": "spend_trend_l4_vs_l13",
+          "mean_abs_shap": 0.1491,
+          "higher_value_means": "lower churn risk"
+        },
+        {
+          "feature": "recency_weeks",
+          "mean_abs_shap": 0.1268,
+          "higher_value_means": "higher churn risk"
+        },
+        {
+          "feature": "active_weeks_l8",
+          "mean_abs_shap": 0.0762,
+          "higher_value_means": "lower churn risk"
+        },
+        {
+          "feature": "discount_share",
+          "mean_abs_shap": 0.0577,
+          "higher_value_means": "lower churn risk"
+        },
+        {
+          "feature": "spend_l4",
+          "mean_abs_shap": 0.0558,
+          "higher_value_means": "lower churn risk"
+        },
+        {
+          "feature": "basket_trend_l13_vs_p13",
+          "mean_abs_shap": 0.0522,
+          "higher_value_means": "higher churn risk"
+        }
+      ]
+    },
+    "clv": {
+      "target": "spend in the next 13 weeks ($)",
+      "test_mean_actual": 505.55,
+      "naive_last_13_weeks": {
+        "rmse": 282.34,
+        "mae": 185.52
+      },
+      "lightgbm": {
+        "rmse": 262.39,
+        "mae": 175.92
+      },
+      "rmse_improvement_vs_naive": 0.0706,
+      "quantile_loss": {
+        "q10": {
+          "lightgbm": 34.54,
+          "naive": 87.79
+        },
+        "q50": {
+          "lightgbm": 88.02,
+          "naive": 92.76
+        },
+        "q90": {
+          "lightgbm": 51.0,
+          "naive": 97.74
+        }
+      },
+      "p10_p90_interval_coverage": 0.7237
+    }
+  },
+  "campaigns": [
+    {
+      "campaign_id": "8",
+      "weeks": [
+        20,
+        26
+      ],
+      "treated": 1073,
+      "controls": 1220,
+      "treated_matched": 1073,
+      "unique_controls_used": 307,
+      "treated_pre_weekly_spend": 56.74,
+      "control_pre_weekly_spend": 21.32,
+      "naive_difference": {
+        "weekly_lift_per_household": 33.92,
+        "ci95": [
+          30.46,
+          37.43
+        ]
+      },
+      "did": {
+        "weekly_lift_per_household": -1.5,
+        "ci95": [
+          -3.5,
+          0.58
+        ]
+      },
+      "matched_did": {
+        "weekly_lift_per_household": 3.94,
+        "ci95": [
+          1.63,
+          6.49
+        ]
+      },
+      "matched_did_pct_of_pre_spend": 0.0695,
+      "balance_smd": {
+        "spend_l13": {
+          "before": 0.933,
+          "after_matching": -0.081
+        },
+        "baskets_l13": {
+          "before": 0.836,
+          "after_matching": -0.209
+        },
+        "recency_weeks": {
+          "before": -0.698,
+          "after_matching": 0.022
+        },
+        "distinct_departments": {
+          "before": 1.139,
+          "after_matching": -0.028
+        },
+        "has_demographics": {
+          "before": 0.814,
+          "after_matching": 0.034
+        }
+      }
+    },
+    {
+      "campaign_id": "13",
+      "weeks": [
+        33,
+        39
+      ],
+      "treated": 1072,
+      "controls": 1246,
+      "treated_matched": 1071,
+      "unique_controls_used": 280,
+      "treated_pre_weekly_spend": 58.23,
+      "control_pre_weekly_spend": 20.75,
+      "naive_difference": {
+        "weekly_lift_per_household": 37.38,
+        "ci95": [
+          34.19,
+          40.52
+        ]
+      },
+      "did": {
+        "weekly_lift_per_household": -0.1,
+        "ci95": [
+          -1.98,
+          1.93
+        ]
+      },
+      "matched_did": {
+        "weekly_lift_per_household": 3.88,
+        "ci95": [
+          1.37,
+          6.21
+        ]
+      },
+      "matched_did_pct_of_pre_spend": 0.0668,
+      "balance_smd": {
+        "spend_l13": {
+          "before": 1.039,
+          "after_matching": -0.055
+        },
+        "baskets_l13": {
+          "before": 0.936,
+          "after_matching": -0.057
+        },
+        "recency_weeks": {
+          "before": -0.684,
+          "after_matching": -0.002
+        },
+        "distinct_departments": {
+          "before": 1.286,
+          "after_matching": 0.065
+        },
+        "has_demographics": {
+          "before": 0.96,
+          "after_matching": -0.099
+        }
+      }
+    },
+    {
+      "campaign_id": "18",
+      "weeks": [
+        45,
+        52
+      ],
+      "treated": 1128,
+      "controls": 1188,
+      "treated_matched": 1128,
+      "unique_controls_used": 263,
+      "treated_pre_weekly_spend": 54.74,
+      "control_pre_weekly_spend": 20.12,
+      "naive_difference": {
+        "weekly_lift_per_household": 36.72,
+        "ci95": [
+          33.5,
+          39.91
+        ]
+      },
+      "did": {
+        "weekly_lift_per_household": 2.11,
+        "ci95": [
+          0.18,
+          3.87
+        ]
+      },
+      "matched_did": {
+        "weekly_lift_per_household": 1.04,
+        "ci95": [
+          -1.17,
+          3.1
+        ]
+      },
+      "matched_did_pct_of_pre_spend": 0.019,
+      "balance_smd": {
+        "spend_l13": {
+          "before": 0.96,
+          "after_matching": -0.292
+        },
+        "baskets_l13": {
+          "before": 0.875,
+          "after_matching": -0.164
+        },
+        "recency_weeks": {
+          "before": -0.655,
+          "after_matching": 0.015
+        },
+        "distinct_departments": {
+          "before": 1.18,
+          "after_matching": -0.088
+        },
+        "has_demographics": {
+          "before": 1.03,
+          "after_matching": 0.013
+        }
+      }
+    }
+  ],
+  "targeting": {
+    "assumptions": {
+      "save_rate": 0.2,
+      "gross_margin": 0.3,
+      "offer_cost_usd": 5.0
+    },
+    "households_scored": 2316,
+    "ev_policy": {
+      "households_targeted": 217,
+      "share_targeted": 0.0937,
+      "realized_net_value_usd": 1003.0,
+      "churners_reached": 65,
+      "churners_total": 419
+    },
+    "same_budget_comparison_usd": {
+      "Model: expected net value": 1003.0,
+      "Model: churn probability only": -363.0,
+      "Rule: highest past spend": 103.0,
+      "Random": -550.0
+    },
+    "best_value_by_strategy": {
+      "Model: expected net value": {
+        "net_value_usd": 1035.0,
+        "share_targeted": 0.075
+      },
+      "Model: churn probability only": {
+        "net_value_usd": 0.0,
+        "share_targeted": 0.0
+      },
+      "Rule: highest past spend": {
+        "net_value_usd": 153.0,
+        "share_targeted": 0.05
+      },
+      "Random": {
+        "net_value_usd": 0.0,
+        "share_targeted": 0.0
+      }
+    },
+    "target_everyone_usd": -5697.0,
+    "sensitivity": [
+      {
+        "save_rate": 0.1,
+        "offer_cost_usd": 2.5,
+        "share_targeted": 0.094,
+        "model_net_value_usd": 501.0,
+        "target_everyone_usd": -2849.0
+      },
+      {
+        "save_rate": 0.1,
+        "offer_cost_usd": 5.0,
+        "share_targeted": 0.015,
+        "model_net_value_usd": 235.0,
+        "target_everyone_usd": -8639.0
+      },
+      {
+        "save_rate": 0.1,
+        "offer_cost_usd": 10.0,
+        "share_targeted": 0.001,
+        "model_net_value_usd": 19.0,
+        "target_everyone_usd": -20219.0
+      },
+      {
+        "save_rate": 0.2,
+        "offer_cost_usd": 2.5,
+        "share_targeted": 0.309,
+        "model_net_value_usd": 1866.0,
+        "target_everyone_usd": 93.0
+      },
+      {
+        "save_rate": 0.2,
+        "offer_cost_usd": 5.0,
+        "share_targeted": 0.094,
+        "model_net_value_usd": 1003.0,
+        "target_everyone_usd": -5697.0
+      },
+      {
+        "save_rate": 0.2,
+        "offer_cost_usd": 10.0,
+        "share_targeted": 0.015,
+        "model_net_value_usd": 470.0,
+        "target_everyone_usd": -17277.0
+      },
+      {
+        "save_rate": 0.3,
+        "offer_cost_usd": 2.5,
+        "share_targeted": 0.472,
+        "model_net_value_usd": 4044.0,
+        "target_everyone_usd": 3034.0
+      },
+      {
+        "save_rate": 0.3,
+        "offer_cost_usd": 5.0,
+        "share_targeted": 0.203,
+        "model_net_value_usd": 2152.0,
+        "target_everyone_usd": -2756.0
+      },
+      {
+        "save_rate": 0.3,
+        "offer_cost_usd": 10.0,
+        "share_targeted": 0.052,
+        "model_net_value_usd": 977.0,
+        "target_everyone_usd": -14336.0
+      }
+    ]
+  },
+  "ab_test": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "test_population": "top 30% of active households by predicted churn risk",
+    "population_size_in_this_dataset": 695,
+    "baseline_churn_rate": 0.3324,
+    "spend_next13_sd": 224.12,
+    "cuped_theta": 0.5068,
+    "cuped_variance_reduction": 0.2273,
+    "churn_metric": [
+      {
+        "relative_reduction": 0.1,
+        "churn_control": 0.3324,
+        "churn_treatment": 0.2991,
+        "n_per_arm": 3069
+      },
+      {
+        "relative_reduction": 0.15,
+        "churn_control": 0.3324,
+        "churn_treatment": 0.2825,
+        "n_per_arm": 1343
+      },
+      {
+        "relative_reduction": 0.2,
+        "churn_control": 0.3324,
+        "churn_treatment": 0.2659,
+        "n_per_arm": 743
+      },
+      {
+        "relative_reduction": 0.25,
+        "churn_control": 0.3324,
+        "churn_treatment": 0.2493,
+        "n_per_arm": 467
+      }
+    ],
+    "spend_metric": [
+      {
+        "lift_usd_per_household_13w": 10,
+        "n_per_arm_raw": 7887,
+        "n_per_arm_cuped": 6094
+      },
+      {
+        "lift_usd_per_household_13w": 20,
+        "n_per_arm_raw": 1973,
+        "n_per_arm_cuped": 1525
+      },
+      {
+        "lift_usd_per_household_13w": 30,
+        "n_per_arm_raw": 878,
+        "n_per_arm_cuped": 678
+      },
+      {
+        "lift_usd_per_household_13w": 40,
+        "n_per_arm_raw": 494,
+        "n_per_arm_cuped": 382
+      }
+    ],
+    "recommended_duration_weeks": 13,
+    "notes": [
+      "Randomize households, not stores, so the offer and holdout share the same stores and season.",
+      "Fix the duration (13 weeks) up front; do not stop early when the result looks good (peeking inflates false positives).",
+      "Check sample-ratio mismatch (50/50 split) before reading results.",
+      "Report churn lift, spend lift, offer cost and net margin together; a lower churn rate that costs more than it saves is a loss."
+    ]
+  }
+}

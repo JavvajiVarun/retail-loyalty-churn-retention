@@ -1,0 +1,173 @@
+[
+  {
+    "campaign_id": "8",
+    "weeks": [
+      20,
+      26
+    ],
+    "treated": 1073,
+    "controls": 1220,
+    "treated_matched": 1073,
+    "unique_controls_used": 307,
+    "treated_pre_weekly_spend": 56.74,
+    "control_pre_weekly_spend": 21.32,
+    "naive_difference": {
+      "weekly_lift_per_household": 33.92,
+      "ci95": [
+        30.46,
+        37.43
+      ]
+    },
+    "did": {
+      "weekly_lift_per_household": -1.5,
+      "ci95": [
+        -3.5,
+        0.58
+      ]
+    },
+    "matched_did": {
+      "weekly_lift_per_household": 3.94,
+      "ci95": [
+        1.63,
+        6.49
+      ]
+    },
+    "matched_did_pct_of_pre_spend": 0.0695,
+    "balance_smd": {
+      "spend_l13": {
+        "before": 0.933,
+        "after_matching": -0.081
+      },
+      "baskets_l13": {
+        "before": 0.836,
+        "after_matching": -0.209
+      },
+      "recency_weeks": {
+        "before": -0.698,
+        "after_matching": 0.022
+      },
+      "distinct_departments": {
+        "before": 1.139,
+        "after_matching": -0.028
+      },
+      "has_demographics": {
+        "before": 0.814,
+        "after_matching": 0.034
+      }
+    }
+  },
+  {
+    "campaign_id": "13",
+    "weeks": [
+      33,
+      39
+    ],
+    "treated": 1072,
+    "controls": 1246,
+    "treated_matched": 1071,
+    "unique_controls_used": 280,
+    "treated_pre_weekly_spend": 58.23,
+    "control_pre_weekly_spend": 20.75,
+    "naive_difference": {
+      "weekly_lift_per_household": 37.38,
+      "ci95": [
+        34.19,
+        40.52
+      ]
+    },
+    "did": {
+      "weekly_lift_per_household": -0.1,
+      "ci95": [
+        -1.98,
+        1.93
+      ]
+    },
+    "matched_did": {
+      "weekly_lift_per_household": 3.88,
+      "ci95": [
+        1.37,
+        6.21
+      ]
+    },
+    "matched_did_pct_of_pre_spend": 0.0668,
+    "balance_smd": {
+      "spend_l13": {
+        "before": 1.039,
+        "after_matching": -0.055
+      },
+      "baskets_l13": {
+        "before": 0.936,
+        "after_matching": -0.057
+      },
+      "recency_weeks": {
+        "before": -0.684,
+        "after_matching": -0.002
+      },
+      "distinct_departments": {
+        "before": 1.286,
+        "after_matching": 0.065
+      },
+      "has_demographics": {
+        "before": 0.96,
+        "after_matching": -0.099
+      }
+    }
+  },
+  {
+    "campaign_id": "18",
+    "weeks": [
+      45,
+      52
+    ],
+    "treated": 1128,
+    "controls": 1188,
+    "treated_matched": 1128,
+    "unique_controls_used": 263,
+    "treated_pre_weekly_spend": 54.74,
+    "control_pre_weekly_spend": 20.12,
+    "naive_difference": {
+      "weekly_lift_per_household": 36.72,
+      "ci95": [
+        33.5,
+        39.91
+      ]
+    },
+    "did": {
+      "weekly_lift_per_household": 2.11,
+      "ci95": [
+        0.18,
+        3.87
+      ]
+    },
+    "matched_did": {
+      "weekly_lift_per_household": 1.04,
+      "ci95": [
+        -1.17,
+        3.1
+      ]
+    },
+    "matched_did_pct_of_pre_spend": 0.019,
+    "balance_smd": {
+      "spend_l13": {
+        "before": 0.96,
+        "after_matching": -0.292
+      },
+      "baskets_l13": {
+        "before": 0.875,
+        "after_matching": -0.164
+      },
+      "recency_weeks": {
+        "before": -0.655,
+        "after_matching": 0.015
+      },
+      "distinct_departments": {
+        "before": 1.18,
+        "after_matching": -0.088
+      },
+      "has_demographics": {
+        "before": 1.03,
+        "after_matching": 0.013
+      }
+    }
+  }
+]

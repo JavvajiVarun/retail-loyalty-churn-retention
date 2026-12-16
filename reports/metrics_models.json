@@ -1,0 +1,154 @@
+{
+  "segments": {
+    "k": 4,
+    "silhouette_by_k": {
+      "3": 0.195,
+      "4": 0.167,
+      "5": 0.156,
+      "6": 0.16,
+      "7": 0.155
+    },
+    "profiles": [
+      {
+        "segment": "Loyal high-value",
+        "households": 996,
+        "median_spend_26w": 1511.185,
+        "median_baskets_26w": 45.0,
+        "median_recency_weeks": 0.0,
+        "median_spend_trend": 1.007,
+        "churn_rate": 0.107,
+        "share_of_next13_revenue": 0.753
+      },
+      {
+        "segment": "Regular mid-value",
+        "households": 843,
+        "median_spend_26w": 409.53,
+        "median_baskets_26w": 17.0,
+        "median_recency_weeks": 0.0,
+        "median_spend_trend": 0.936,
+        "churn_rate": 0.191,
+        "share_of_next13_revenue": 0.185
+      },
+      {
+        "segment": "New / ramping up",
+        "households": 151,
+        "median_spend_26w": 259.47,
+        "median_baskets_26w": 10.0,
+        "median_recency_weeks": 0.0,
+        "median_spend_trend": 5.723,
+        "churn_rate": 0.285,
+        "share_of_next13_revenue": 0.032
+      },
+      {
+        "segment": "Light / lapsing",
+        "households": 326,
+        "median_spend_26w": 89.63,
+        "median_baskets_26w": 5.0,
+        "median_recency_weeks": 5.0,
+        "median_spend_trend": 0.515,
+        "churn_rate": 0.331,
+        "share_of_next13_revenue": 0.031
+      }
+    ]
+  },
+  "churn": {
+    "definition": "spend in next 13 weeks < 50% of spend in last 13 weeks",
+    "train_households": 2304,
+    "test_households": 2316,
+    "train_churn_rate": 0.1984,
+    "test_churn_rate": 0.1809,
+    "chosen_params": {
+      "num_leaves": 4,
+      "n_estimators": 200,
+      "learning_rate": 0.02
+    },
+    "cv_roc_auc_train": 0.7142,
+    "logistic_regression": {
+      "roc_auc": 0.6965,
+      "pr_auc": 0.3202
+    },
+    "lightgbm": {
+      "roc_auc": 0.7067,
+      "pr_auc": 0.3369,
+      "brier": 0.1366,
+      "brier_with_isotonic": 0.1381,
+      "brier_predict_base_rate": 0.1485,
+      "mean_predicted": 0.1956
+    },
+    "rule_baseline_recency_roc_auc": 0.6281,
+    "top_decile_churn_rate": 0.3896,
+    "top_decile_lift": 2.15,
+    "top_20pct_churn_rate": 0.3413,
+    "top_20pct_captures_share_of_churners": 0.3771,
+    "top_drivers": [
+      {
+        "feature": "has_demographics",
+        "mean_abs_shap": 0.3872,
+        "higher_value_means": "lower churn risk"
+      },
+      {
+        "feature": "spend_trend_l13_vs_p13",
+        "mean_abs_shap": 0.1743,
+        "higher_value_means": "higher churn risk"
+      },
+      {
+        "feature": "spend_trend_l4_vs_l13",
+        "mean_abs_shap": 0.1491,
+        "higher_value_means": "lower churn risk"
+      },
+      {
+        "feature": "recency_weeks",
+        "mean_abs_shap": 0.1268,
+        "higher_value_means": "higher churn risk"
+      },
+      {
+        "feature": "active_weeks_l8",
+        "mean_abs_shap": 0.0762,
+        "higher_value_means": "lower churn risk"
+      },
+      {
+        "feature": "discount_share",
+        "mean_abs_shap": 0.0577,
+        "higher_value_means": "lower churn risk"
+      },
+      {
+        "feature": "spend_l4",
+        "mean_abs_shap": 0.0558,
+        "higher_value_means": "lower churn risk"
+      },
+      {
+        "feature": "basket_trend_l13_vs_p13",
+        "mean_abs_shap": 0.0522,
+        "higher_value_means": "higher churn risk"
+      }
+    ]
+  },
+  "clv": {
+    "target": "spend in the next 13 weeks ($)",
+    "test_mean_actual": 505.55,
+    "naive_last_13_weeks": {
+      "rmse": 282.34,
+      "mae": 185.52
+    },
+    "lightgbm": {
+      "rmse": 262.39,
+      "mae": 175.92
+    },
+    "rmse_improvement_vs_naive": 0.0706,
+    "quantile_loss": {
+      "q10": {
+        "lightgbm": 34.54,
+        "naive": 87.79
+      },
+      "q50": {
+        "lightgbm": 88.02,
+        "naive": 92.76
+      },
+      "q90": {
+        "lightgbm": 51.0,
+        "naive": 97.74
+      }
+    },
+    "p10_p90_interval_coverage": 0.7237
+  }
+}

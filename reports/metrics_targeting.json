@@ -1,0 +1,105 @@
+{
+  "assumptions": {
+    "save_rate": 0.2,
+    "gross_margin": 0.3,
+    "offer_cost_usd": 5.0
+  },
+  "households_scored": 2316,
+  "ev_policy": {
+    "households_targeted": 217,
+    "share_targeted": 0.0937,
+    "realized_net_value_usd": 1003.0,
+    "churners_reached": 65,
+    "churners_total": 419
+  },
+  "same_budget_comparison_usd": {
+    "Model: expected net value": 1003.0,
+    "Model: churn probability only": -363.0,
+    "Rule: highest past spend": 103.0,
+    "Random": -550.0
+  },
+  "best_value_by_strategy": {
+    "Model: expected net value": {
+      "net_value_usd": 1035.0,
+      "share_targeted": 0.075
+    },
+    "Model: churn probability only": {
+      "net_value_usd": 0.0,
+      "share_targeted": 0.0
+    },
+    "Rule: highest past spend": {
+      "net_value_usd": 153.0,
+      "share_targeted": 0.05
+    },
+    "Random": {
+      "net_value_usd": 0.0,
+      "share_targeted": 0.0
+    }
+  },
+  "target_everyone_usd": -5697.0,
+  "sensitivity": [
+    {
+      "save_rate": 0.1,
+      "offer_cost_usd": 2.5,
+      "share_targeted": 0.094,
+      "model_net_value_usd": 501.0,
+      "target_everyone_usd": -2849.0
+    },
+    {
+      "save_rate": 0.1,
+      "offer_cost_usd": 5.0,
+      "share_targeted": 0.015,
+      "model_net_value_usd": 235.0,
+      "target_everyone_usd": -8639.0
+    },
+    {
+      "save_rate": 0.1,
+      "offer_cost_usd": 10.0,
+      "share_targeted": 0.001,
+      "model_net_value_usd": 19.0,
+      "target_everyone_usd": -20219.0
+    },
+    {
+      "save_rate": 0.2,
+      "offer_cost_usd": 2.5,
+      "share_targeted": 0.309,
+      "model_net_value_usd": 1866.0,
+      "target_everyone_usd": 93.0
+    },
+    {
+      "save_rate": 0.2,
+      "offer_cost_usd": 5.0,
+      "share_targeted": 0.094,
+      "model_net_value_usd": 1003.0,
+      "target_everyone_usd": -5697.0
+    },
+    {
+      "save_rate": 0.2,
+      "offer_cost_usd": 10.0,
+      "share_targeted": 0.015,
+      "model_net_value_usd": 470.0,
+      "target_everyone_usd": -17277.0
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_usd": 2.5,
+      "share_targeted": 0.472,
+      "model_net_value_usd": 4044.0,
+      "target_everyone_usd": 3034.0
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_usd": 5.0,
+      "share_targeted": 0.203,
+      "model_net_value_usd": 2152.0,
+      "target_everyone_usd": -2756.0
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_usd": 10.0,
+      "share_targeted": 0.052,
+      "model_net_value_usd": 977.0,
+      "target_everyone_usd": -14336.0
+    }
+  ]
+}

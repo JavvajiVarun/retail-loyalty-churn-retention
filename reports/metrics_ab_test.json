@@ -1,0 +1,65 @@
+{
+  "alpha": 0.05,
+  "power": 0.8,
+  "test_population": "top 30% of active households by predicted churn risk",
+  "population_size_in_this_dataset": 695,
+  "baseline_churn_rate": 0.3324,
+  "spend_next13_sd": 224.12,
+  "cuped_theta": 0.5068,
+  "cuped_variance_reduction": 0.2273,
+  "churn_metric": [
+    {
+      "relative_reduction": 0.1,
+      "churn_control": 0.3324,
+      "churn_treatment": 0.2991,
+      "n_per_arm": 3069
+    },
+    {
+      "relative_reduction": 0.15,
+      "churn_control": 0.3324,
+      "churn_treatment": 0.2825,
+      "n_per_arm": 1343
+    },
+    {
+      "relative_reduction": 0.2,
+      "churn_control": 0.3324,
+      "churn_treatment": 0.2659,
+      "n_per_arm": 743
+    },
+    {
+      "relative_reduction": 0.25,
+      "churn_control": 0.3324,
+      "churn_treatment": 0.2493,
+      "n_per_arm": 467
+    }
+  ],
+  "spend_metric": [
+    {
+      "lift_usd_per_household_13w": 10,
+      "n_per_arm_raw": 7887,
+      "n_per_arm_cuped": 6094
+    },
+    {
+      "lift_usd_per_household_13w": 20,
+      "n_per_arm_raw": 1973,
+      "n_per_arm_cuped": 1525
+    },
+    {
+      "lift_usd_per_household_13w": 30,
+      "n_per_arm_raw": 878,
+      "n_per_arm_cuped": 678
+    },
+    {
+      "lift_usd_per_household_13w": 40,
+      "n_per_arm_raw": 494,
+      "n_per_arm_cuped": 382
+    }
+  ],
+  "recommended_duration_weeks": 13,
+  "notes": [
+    "Randomize households, not stores, so the offer and holdout share the same stores and season.",
+    "Fix the duration (13 weeks) up front; do not stop early when the result looks good (peeking inflates false positives).",
+    "Check sample-ratio mismatch (50/50 split) before reading results.",
+    "Report churn lift, spend lift, offer cost and net margin together; a lower churn rate that costs more than it saves is a loss."
+  ]
+}
